@@ -9,12 +9,11 @@ import java.util.Scanner;
 public class ApiUsuario {
     private Conexion db;
     private String nomBd;
-    private Statement stmt;
     private Scanner sc;
+    private Statement stmt;
     private String continuar;
     private String opcion;
     private Sentencia sentencia;
-    private PreparedStatement pstmt;
 
     public ApiUsuario() {
     }
@@ -40,18 +39,18 @@ public class ApiUsuario {
                 opcion = sc.nextLine();
                 switch (opcion) {
                     case "0":
-                        sentencia.visualizarHabitaciones(stmt);
+                        sentencia.visualizarHabitaciones(db(nomBd));
                         db(nomBd).conexion().close();
                         break;
                     case "1":
-                        sentencia.insertarHabitacion(db(nomBd), pstmt, stmt, nomBd);
+                        sentencia.insertarHabitacion(db, nomBd);
                         db(nomBd).conexion().close();
                         break;
                     case "2":
                         cambioBd();
                         break;
                     case "3":
-                        sentencia.borrarHabitacion(db(nomBd), pstmt, nomBd);
+                        sentencia.borrarHabitacion(db(nomBd), nomBd);
                         db(nomBd).conexion().close();
                         break;
                     case "4":
@@ -61,13 +60,13 @@ public class ApiUsuario {
                         sentencia.procListaHabitacionesNomHotel(db(nomBd), nomBd);
                         break;
                     case "6":
-                        sentencia.procInsertarHabitacion(db(nomBd), stmt, nomBd);
+                        sentencia.procInsertarHabitacion(db(nomBd), nomBd);
                         break;
                     case "7":
-                        sentencia.procCantidadHabitaciones(db(nomBd), stmt, nomBd);
+                        sentencia.procCantidadHabitaciones(db(nomBd), nomBd);
                         break;
                     case "8":
-                        sentencia.funcSumaTotalEstancias(db(nomBd), pstmt, nomBd);
+                        sentencia.funcSumaTotalEstancias(db(nomBd), nomBd);
                         break;
                     case "9":
                         continuar = "fin";
