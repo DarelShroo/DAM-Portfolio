@@ -113,3 +113,7 @@
   ~~~
   mvn compile exec:java
   ~~~
+
+## Notas de seguridad
+
+⚠️ **Seguridad:** `Conexion.java` contiene credenciales **locales de desarrollo** (MySQL/SQL Server en `localhost`) escritas en el código. Úsalo solo en local; para cualquier otro entorno lee usuario y contraseña de variables de entorno. Los `.jar` de `src/lib/` (drivers JDBC) se conservan porque pueden usarse para ejecutar el proyecto sin Maven.
